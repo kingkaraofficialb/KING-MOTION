@@ -66,7 +66,7 @@ jobs:
       - name: Build the foss APK
         run: ./gradlew :app:assembleFossRelease --no-daemon
       - name: Check unsigned APK packaging
-        run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk
+        run: python3 tools/apk_check.py --package app.kingmotion --unsigned android/build/outputs/apk/foss/release/*.apk
       - name: Test the built-in theme palette
         run: ./gradlew :app:testFossDebugUnitTest --tests app.absentmotion.ThemeTest --no-daemon
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -118,7 +118,7 @@ jobs:
       - name: Build the compat APKs
         run: ./gradlew :app:assembleCompatRelease :app:assembleCompat32Release --no-daemon
       - name: Check unsigned APK packaging
-        run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
+        run: python3 tools/apk_check.py --package app.kingmotion --unsigned android/build/outputs/apk/compat/release/*.apk android/build/outputs/apk/compat32/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: compat-apk
@@ -174,7 +174,7 @@ jobs:
           ./gradlew -PamAbi=x86_64 :app:assembleFossRelease :app:assembleCompatRelease --no-daemon
           for apk in android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk; do mv "$apk" "${apk%-release*}-x86_64-release${apk##*-release}"; done
       - name: Check unsigned APK packaging
-        run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
+        run: python3 tools/apk_check.py --package app.kingmotion --unsigned android/build/outputs/apk/foss/release/*.apk android/build/outputs/apk/compat/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: x86_64-apk

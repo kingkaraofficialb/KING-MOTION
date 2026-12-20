@@ -12,6 +12,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -419,6 +420,21 @@ class ToolRegressions(unittest.TestCase):
             module.elf_alignment(library, 'shifted.so')
         with self.assertRaises(ValueError):
             module.elf_alignment(library[:64], 'truncated.so')
+
+    def test_apk_check_accepts_a_configured_application_id(self):
+        spec = importlib.util.spec_from_file_location('apk_check', ROOT / 'tools/apk_check.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        badging = "package: name='app.kingmotion' versionCode='570' versionName='5.7.0'\nsdkVersion:'33'\n"
+        manifest = ":extractNativeLibs(false)\n"
+        with patch.object(module, 'run', side_effect=[badging, manifest, '']), \
+                patch.object(module, 'zip_packaging', return_value=(2, 'arm64-v8a')), \
+                patch.object(module, 'asset_packaging', return_value=26):
+            result = module.check(Path('KingMotion.apk'), Path('/sdk/build-tools'), True, 37, expected_package='app.kingmotion')
+        self.assertEqual(('app.kingmotion', '570', '5.7.0', None), result)
+        with patch.object(module, 'run', return_value=badging):
+            with self.assertRaisesRegex(ValueError, 'unexpected package'):
+                module.check(Path('KingMotion.apk'), Path('/sdk/build-tools'), True, 37)
 
     def test_apk_assets_need_language_packs_and_slow_pictures_in_compatible(self):
         spec = importlib.util.spec_from_file_location('apk_check', ROOT / 'tools/apk_check.py')
