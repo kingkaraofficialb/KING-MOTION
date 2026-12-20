@@ -10,6 +10,10 @@ on:
         description: Only run the verify job, keep going after failures and repeat the compat unit tests
         type: boolean
         default: false
+      foss_only:
+        description: Build only the FOSS Android APK, skipping compatibility and x86_64 builds
+        type: boolean
+        default: false
       verify_ref:
         description: Branch, tag or commit for the verify job to check out (empty means the workflow ref)
         default: ''
@@ -71,7 +75,7 @@ jobs:
         run: python3 tools/api_floor.py android/build/outputs/apk/foss/release/*.apk
 
   compat-apk:
-    if: ${{ !inputs.diagnostic }}
+    if: ${{ !inputs.diagnostic && !inputs.foss_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     container: debian:trixie
@@ -125,7 +129,7 @@ jobs:
           python3 tools/api_floor.py --abi armeabi-v7a --min 26 android/build/outputs/apk/compat32/release/*.apk
 
   x86_64-apk:
-    if: ${{ !inputs.diagnostic }}
+    if: ${{ !inputs.diagnostic && !inputs.foss_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     container: debian:trixie
