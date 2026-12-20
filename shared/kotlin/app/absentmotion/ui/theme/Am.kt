@@ -299,10 +299,10 @@ data class Palette(
             Faint = Color(0xFF858B97),
             Inactive = Color(0xFF5A5F6A),
             OnScrim = Color(0xFFFFFFFF),
-            Accent = Color(0xFFFF8F66),
-            AccentLit = Color(0xFFFFB454),
-            AccentGlow = Color(0xFFFFC999),
-            AccentDeep = Color(0xFF5C3626),
+            Accent = Color(0xFF7C6BFF),
+            AccentLit = Color(0xFF9C8FFF),
+            AccentGlow = Color(0xFFC0B7FF),
+            AccentDeep = Color(0xFF3B315F),
             OnAccent = Color(0xFF17181B),
             Cool = Color(0xFF6DB8FF),
             CoolDeep = Color(0xFF24466F),
@@ -322,7 +322,7 @@ data class Palette(
             Card = Color(0xFFFFFFFF),
             SheetBg = Color(0xFFE9E6E1),
             Navy = Color(0xFF2B2825),
-            HomeAccent = Color(0xFFDB5322),
+            HomeAccent = Color(0xFF6556D8),
             OnNavy = Color(0xFFFFFFFF),
             OnNavyAccent = Color(0xFFFFA682),
             NavyHi = Color(0xFF45403B),
@@ -481,7 +481,7 @@ data class Palette(
             PressHome = Color(0x12000000),
         )
 
-        val BuiltIn: List<Pair<String, Palette>> = listOf("AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
+        val BuiltIn: List<Pair<String, Palette>> = listOf("King Motion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
 
         val BuiltInDevices: Map<String, Map<String, Map<String, Color>>> = mapOf(
             "LightGreen" to mapOf("tablet" to mapOf("Panel" to Color(0xFF202332), "PanelInset" to Color(0xFF262A3C))),

@@ -365,7 +365,7 @@
     <string name="update_downloading">Downloading the update</string>
     <string name="update_progress">%1$s of %2$s</string>
     <string name="update_checking_download">Checking the update</string>
-    <string name="update_permission_title">Allow updates from AbsentMotion</string>
+    <string name="update_permission_title">Allow updates from KING MOTION</string>
     <string name="update_permission_body">Android installs updates only from apps you allow. Tap Open Settings, turn on Allow from this source, then come back. Your projects stay as they are.</string>
     <string name="update_permission_first">Android installs updates only from apps you allow, so this is asked before the download. Tap Open Settings, turn on Allow from this source, then come back and the download starts. Your projects stay as they are.</string>
     <string name="update_permission_denied">Installing updates is still not allowed. Open Settings and turn on Allow from this source, or cancel.</string>
@@ -820,8 +820,8 @@
     </plurals>
     <string name="about_version">Version %1$s</string>
     <string name="about_licence_line">Free and open source, licensed under the Apache License 2.0.</string>
-    <string name="about_independent_note">AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.</string>
-    <string name="about_compatibility_note">AbsentMotion can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.</string>
+    <string name="about_independent_note">KING MOTION is an independent rebrand of the AbsentMotion project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.</string>
+    <string name="about_compatibility_note">KING MOTION can open scene XML files and .amproj packages exported from Alight Motion, and it exports scene XML in the same format. It saves its own packages as .absproj.</string>
     <string name="about_loading">Loading…</string>
     <string name="about_licence_unreadable">The license text could not be read.</string>
     <string name="template_use_title">Use Template</string>
@@ -2812,7 +2812,7 @@
     <string name="desk_quit_body">Closing AbsentMotion now stops the export. You can also keep exporting in a small window and quit when it is done.</string>
     <string name="desk_quit_keep">Keep exporting</string>
     <string name="desk_quit_stop">Quit and cancel</string>
-    <string name="desk_export_open_app">Show AbsentMotion</string>
+    <string name="desk_export_open_app">Show KING MOTION</string>
     <string name="desk_export_quit">Quit</string>
     <string name="desk_update_ready">The update is ready</string>
     <string name="desk_update_ready_body">The download was checked against the checksum published with the release. Open the installer to continue. Nothing is installed until you confirm in the installer.</string>
@@ -2820,7 +2820,7 @@
     <string name="desk_update_open_failed">The installer could not be opened. It is saved at %1$s.</string>
     <string name="desk_update_opened_title">The installer is open</string>
     <string name="desk_update_opened_body">Quit AbsentMotion so the installer can replace it. Your open project is saved first.</string>
-    <string name="desk_update_quit">Quit AbsentMotion</string>
+    <string name="desk_update_quit">Quit KING MOTION</string>
     <string name="desk_update_ready_install_body">The download was checked against the signed release list. AbsentMotion saves your project, closes, installs the update and opens again.</string>
     <string name="desk_update_install_restart">Install and restart</string>
     <string name="desk_update_closing_body">Your project is saved first. AbsentMotion closes, installs the update and opens again.</string>
@@ -2849,7 +2849,7 @@
     <string name="desk_tour_hint_export_close">Click the × in the upper-right corner of the export window to return to the editor.</string>
     <string name="desk_tutorial_page">Tutorials</string>
     <string name="desk_tutorial_page_note">Short tours in a practice project. Your own projects stay untouched.</string>
-    <string name="desk_welcome_title">Welcome to AbsentMotion</string>
+    <string name="desk_welcome_title">Welcome to KING MOTION</string>
     <string name="desk_welcome_body">A free editor for motion graphics. Pick your language to get started.</string>
     <string name="desk_welcome_updates_title">Stay up to date</string>
     <string name="desk_welcome_start">Get started</string>
