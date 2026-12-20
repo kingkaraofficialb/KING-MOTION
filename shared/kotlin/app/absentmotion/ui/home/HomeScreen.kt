@@ -136,6 +136,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.absentmotion.ui.adaptive.AdaptiveWindow
+import app.absentmotion.ui.adaptive.AppLogo
 import app.absentmotion.ui.adaptive.LocalAdaptiveSpace
 import app.absentmotion.ui.adaptive.adaptiveWindowIsWide
 import app.absentmotion.platform.sheetDialogProperties
@@ -440,7 +441,11 @@ private fun TopBar(onMenu: () -> Unit, onSettings: () -> Unit, search: String?, 
             enter = fadeIn(fade),
             exit = fadeOut(fade),
         ) {
-            Text("KING MOTION", color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                AppLogo(24.dp)
+                Spacer(Modifier.width(6.dp))
+                Text("KING MOTION", color = Am.Navy, fontSize = 22.sp, fontWeight = FontWeight.Medium)
+            }
         }
         AnimatedVisibility(
             !searching,
